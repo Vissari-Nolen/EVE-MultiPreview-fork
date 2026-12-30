@@ -138,13 +138,15 @@ public sealed class ShieldWatch
             var hits = s.Hits;
             if (hits.Count > 0 && now < s.LastAt) { hits.Clear(); s.Sum = 0; s.Told = false; }   // the clock went back
             while (hits.Count > 0 && hits.Peek().At <= now - window) s.Sum -= hits.Dequeue().Amount;
+            long threshold = (long)hp * _percent;              // Sum * 100 >= hp * percent
+            // Re-armed when the window, before this hit, fell below half the threshold: a fresh streak whose first hit is
+            // big (an alpha strike, a small shield) is told too.
+            if (s.Told && s.Sum * 200 < threshold) s.Told = false;
             hits.Enqueue((now, amount));
             s.Sum += amount;
             if (hits.Count > MaxHits) s.Sum -= hits.Dequeue().Amount;
             s.LastAt = now;
 
-            long threshold = (long)hp * _percent;              // Sum * 100 >= hp * percent
-            if (s.Told && s.Sum * 200 < threshold) s.Told = false;   // fell below half the threshold: armed again
             if (s.Told || s.Sum * 100 < threshold) return false;
             s.Told = true;
             int share = (int)Math.Min(int.MaxValue, s.Sum * 100 / hp);
