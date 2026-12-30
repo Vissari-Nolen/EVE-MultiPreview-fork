@@ -145,11 +145,7 @@ public sealed class EventTableEditor : System.Windows.Controls.UserControl, IRef
 
         var steady = EditorCard.Toggle(AlertFields.Steady(_ctx.S, e), on => Store(() => AlertFields.SetSteady(_ctx.S, e.Key, on)));
         AutomationProperties.SetName(steady, string.Format(Str("L.S.Events.SteadyFor"), name));
-        if (e.Severity == AlertEvents.Info)
-        {
-            steady.IsEnabled = false;   // painted steady whatever is stored
-            steady.ToolTip = Str("L.S.Events.InfoSteady");
-        }
+        if (e.Severity == AlertEvents.Info) steady.ToolTip = Str("L.S.Events.InfoSteady");   // steady by default, may blink
         Place(steady, r, 5);
 
         var onSwitch = EditorCard.Toggle(AlertFields.IsOn(_ctx.S, e.Key), v => Store(() => AlertFields.SetOn(_ctx.S, e.Key, v)));

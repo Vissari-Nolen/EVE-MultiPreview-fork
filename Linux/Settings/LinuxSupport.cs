@@ -139,6 +139,8 @@ internal static class LinuxSupport
         ["alerts.events.table"] = S, ["alerts.events.ewarNote"] = S, ["alerts.events.stragglerWait"] = S,
         ["alerts.events.dpsThreshold"] = S, ["alerts.events.dpsSeconds"] = S, ["alerts.events.repsSeconds"] = S, ["alerts.events.combatNote"] = S,
         ["alerts.events.stoppedShootingSeconds"] = S,
+        ["alerts.events.shieldPercent"] = S, ["alerts.events.shieldSeconds"] = S, ["alerts.events.shieldHp"] = S,   // Linux/Alerts.cs LookDerived
+        ["alerts.events.dronesStoppedSeconds"] = S, ["alerts.events.extraDroneNames"] = S,
         ["alerts.events.memoryLimit"] = S, ["alerts.events.memoryGrowth"] = S, ["alerts.events.memoryMinutes"] = S,
         ["alerts.events.clientNote"] = S, ["alerts.events.idleMinutes"] = S,
         ["alerts.events.groups"] = S,         // AlertProfiles; Linux/Settings/GroupAlertEditors.cs (S5)

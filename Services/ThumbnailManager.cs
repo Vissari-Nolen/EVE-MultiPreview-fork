@@ -3922,8 +3922,7 @@ public sealed class ThumbnailManager : IDisposable
         // (which doesn't pulse) or an event set to a steady border (#115). Off-phase
         // keeps the reserved thickness but paints nothing, so the band blinks while
         // the main border stays put.
-        bool paint = info.ShowFlash || info.Severity == "info"
-                     || s.AlertSolidBorder.GetValueOrDefault(info.EventType);
+        bool paint = info.ShowFlash || SettingsUi.AlertFields.Steady(s, info.EventType, info.Severity);
         var color = ResolveAlertFlashColor(info.EventType, info.Severity);
         thumb.SetAlertBorder(paint ? color : (Color?)null, thickness);
     }

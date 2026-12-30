@@ -275,6 +275,31 @@ public class AppSettings
     /// in a file without it.</summary>
     public int StoppedShootingSeconds { get; set; } = 15;
 
+    /// <summary>"Heavy shield damage": the share of a character's shield, in percent, that the damage taken within
+    /// <see cref="ShieldDamageSeconds"/> must reach for the event to be raised (1 to 500). The event itself is switched on
+    /// in EnabledAlertTypes under "shield_damage", off in a file without that key. Read by App through ShieldWatch.
+    /// New key: 30 in a file without it.</summary>
+    public int ShieldDamagePercent { get; set; } = 30;
+
+    /// <summary>"Heavy shield damage": the rolling window, in seconds, the damage taken is summed over (1 to 120).
+    /// New key: 10 in a file without it.</summary>
+    public int ShieldDamageSeconds { get; set; } = 10;
+
+    /// <summary>"Heavy shield damage": each character's maximum shield HP, as text the player types, one character per
+    /// line or separated by ';' ("Vissari Nolen=4500; Alt Two=12000"). A character without a number is never told.
+    /// Parsed by ShieldWatch.ParseHp. New key: "" in a file without it.</summary>
+    public string ShieldHpPerCharacter { get; set; } = "";
+
+    /// <summary>"Drones stopped" (proxy for drone trouble): seconds a character whose drones were hitting may go without
+    /// a drone hit, while it is still in combat, before the event is raised (3 to 120). The event itself is switched on
+    /// in EnabledAlertTypes under "drones_stopped", off in a file without that key. Read by App through DroneWatch.
+    /// New key: 10 in a file without it.</summary>
+    public int DronesStoppedSeconds { get; set; } = 10;
+
+    /// <summary>"Drones stopped": extra drone names (comma or ';' separated) to count as drones on top of the built-in
+    /// list (DroneWatch.BuiltInNames). New key: "" in a file without it.</summary>
+    public string ExtraDroneNames { get; set; } = "";
+
     /// <summary>Alerts to a Discord webhook, which the Discord app on a phone shows (IDEAS #2), read by PushWay for every
     /// alert that got past the gates: on or off, from which severity (0 critical only, 1 critical and warning, 2 all),
     /// and whether only while Windows saw no input for PushWay.AwayAfter. PushDiscordWebhook is WebhookSecret's kept

@@ -94,6 +94,8 @@ public partial class App : Application
     /// <summary>"Stopped shooting": noted on the log thread while the event is on, asked on the half-second timer
     /// (FollowShooting).</summary>
     private readonly ShootingWatch _shootingWatch = new();
+    private readonly ShieldWatch _shieldWatch = new();
+    private readonly DroneWatch _droneWatch = new();
 
     /// <summary>IDEAS #35: focus mode is on. Not saved: off at every start, as Hide all is. The window's thread only.</summary>
     private bool _focusModeOn;
@@ -525,15 +527,28 @@ public partial class App : Application
                     _thumbnailManager?.SignalUnderFire(dmg.CharacterName);
                 Debug.WriteLine($"[App:Alert] 🔴 Damage received: {dmg.Amount} from '{dmg.SourceName}' to '{dmg.CharacterName}' (NPC={dmg.IsNpc})");
                 _idleWatch.Active(dmg.CharacterName, DateTime.UtcNow);   // IDEAS #7
+                _shieldWatch.Hit(dmg.CharacterName, dmg.Amount, DateTime.UtcNow);   // Heavy shield damage
+                _droneWatch.Fighting(dmg.CharacterName, DateTime.UtcNow);          // Drones stopped: still under fire
             };
             _logMonitor.DamageDealt += (dmg) =>
             {
                 _statTracker.RecordDamage(dmg.CharacterName, dmg.Amount, false, dmg.IsNpc);
                 _idleWatch.Active(dmg.CharacterName, DateTime.UtcNow);   // IDEAS #7
                 _shootingWatch.Shot(dmg.CharacterName, DateTime.UtcNow);
+                if (_droneWatch.Enabled)
+                {
+                    if (DroneWatch.IsDrone(dmg.Weapon, _settings?.Settings.ExtraDroneNames)) _droneWatch.DroneHit(dmg.CharacterName, DateTime.UtcNow);
+                    else _droneWatch.Fighting(dmg.CharacterName, DateTime.UtcNow);
+                }
             };
             _logMonitor.OutgoingMiss += (charName) => _shootingWatch.Shot(charName, DateTime.UtcNow);
-            _logMonitor.TravelStarted += (charName) => _shootingWatch.Disarm(charName);
+            _logMonitor.DronesRecalled += (charName) => _droneWatch.Disarm(charName);
+            _logMonitor.TravelStarted += (charName) =>
+            {
+                _shootingWatch.Disarm(charName);
+                _droneWatch.Disarm(charName);
+                _shieldWatch.Forget(charName);
+            };
             _logMonitor.MiningYield += (mining) =>
             {
                 _statTracker.RecordMining(mining.CharacterName, mining.Amount, mining.MineType);
@@ -557,6 +572,8 @@ public partial class App : Application
                 _stragglers.Moved(charName, systemName, DateTime.UtcNow);
                 _idleWatch.Moved(charName, DateTime.UtcNow);   // IDEAS #7: a jump into another system starts the count again
                 _shootingWatch.Disarm(charName);
+                _droneWatch.Disarm(charName);
+                _shieldWatch.Forget(charName);
                 _thumbnailManager.UpdateCharacterSystem(charName, systemName);
             };
             // IDEAS P10: the jump count for {jumps}. Its own event, raised before SystemChanged, because it needs where the
@@ -859,6 +876,8 @@ public partial class App : Application
                 FollowTranquility();
                 FollowIdle();
                 FollowShooting();
+                FollowShield();
+                FollowDrones();
                 FollowFocusMode();
                 FollowAutoProfile();
                 FollowNameBar();          // IDEAS #38
@@ -1564,6 +1583,55 @@ public partial class App : Application
             foreach (var alert in _shootingWatch.Check(now, _thumbnailManager.GetActiveCharacterNames(), ShootingWatch.Seconds(s)))
             {
                 try { _stragglerAlerts.Raise(now, alert.Character, ShootingWatch.EventKey, ShootingWatch.Severity, alert.Text); }
+                catch (Exception ex) { LogError(ex); }
+            }
+        }
+        catch (Exception ex) { LogError(ex); }
+    }
+
+    /// <summary>Twice a second: raise the "Heavy shield damage" alerts the log thread decided since the last tick. While
+    /// the event is off nothing is noted and nothing kept. A failure is logged and the next tick tries again.</summary>
+    private void FollowShield()
+    {
+        try
+        {
+            if (_isShuttingDown || _settings == null || _thumbnailManager == null || _stragglerAlerts == null) return;
+            var s = _settings.Settings;
+            if (!(ShieldWatch.IsOn(s) || _alertProfiles.OnForSomeone(ShieldWatch.EventKey)))
+            {
+                _shieldWatch.Enabled = false;
+                return;
+            }
+            _shieldWatch.Configure(s.ShieldHpPerCharacter, ShieldWatch.Percent(s), ShieldWatch.Seconds(s));
+            _shieldWatch.Enabled = true;
+            var now = DateTime.UtcNow;
+            foreach (var alert in _shieldWatch.Drain(_thumbnailManager.GetActiveCharacterNames()))
+            {
+                try { _stragglerAlerts.Raise(now, alert.Character, ShieldWatch.EventKey, ShieldWatch.Severity, alert.Text); }
+                catch (Exception ex) { LogError(ex); }
+            }
+        }
+        catch (Exception ex) { LogError(ex); }
+    }
+
+    /// <summary>Twice a second: have a character's drones stopped hitting while it is still fighting? While the event is
+    /// off nothing is noted and nothing kept. A failure is logged and the next tick tries again.</summary>
+    private void FollowDrones()
+    {
+        try
+        {
+            if (_isShuttingDown || _settings == null || _thumbnailManager == null || _stragglerAlerts == null) return;
+            var s = _settings.Settings;
+            if (!(DroneWatch.IsOn(s) || _alertProfiles.OnForSomeone(DroneWatch.EventKey)))
+            {
+                _droneWatch.Enabled = false;
+                return;
+            }
+            _droneWatch.Enabled = true;
+            var now = DateTime.UtcNow;
+            foreach (var alert in _droneWatch.Check(now, _thumbnailManager.GetActiveCharacterNames(), DroneWatch.Seconds(s)))
+            {
+                try { _stragglerAlerts.Raise(now, alert.Character, DroneWatch.EventKey, DroneWatch.Severity, alert.Text); }
                 catch (Exception ex) { LogError(ex); }
             }
         }

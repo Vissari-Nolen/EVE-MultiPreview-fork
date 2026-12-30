@@ -51,6 +51,8 @@ public class AlertHub : IDisposable
             "drones_returning" => "Drones returning",
             "logi_idle" => "Logi idle",
             "stopped_shooting" => "Stopped shooting",
+            "shield_damage" => "Heavy shield damage",
+            "drones_stopped" => "Drones stopped",
             "client_memory" => "Client memory high",
             "client_hung" => "Client not responding",
             "client_closed" => "Client closed unexpectedly",

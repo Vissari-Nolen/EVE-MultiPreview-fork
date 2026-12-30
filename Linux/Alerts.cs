@@ -29,6 +29,8 @@ public sealed class Alerts : IDisposable
     private readonly StragglerWatch _stragglers = new();
     private readonly IdleWatch _idleWatch = new();
     private readonly ShootingWatch _shootingWatch = new();
+    private readonly ShieldWatch _shieldWatch = new();
+    private readonly DroneWatch _droneWatch = new();
     private readonly MemoryWatch _memoryWatch = new();
     private readonly StragglerAlerts _derived;
 
@@ -233,18 +235,33 @@ public sealed class Alerts : IDisposable
             _stragglers.Moved(character, system, DateTime.UtcNow);
             _idleWatch.Moved(character, DateTime.UtcNow);
             _shootingWatch.Disarm(character);
+            _droneWatch.Disarm(character);
+            _shieldWatch.Forget(character);
         };
         _monitor.SystemMoved += (character, from, to, backfill) => Jumps.Moved(character, to, from, backfill);   // S8: App's handler
         _monitor.DamageReceived += d =>
         {
             Stats.RecordDamage(d.CharacterName, d.Amount, true, d.IsNpc, damageType: d.Type);
             _idleWatch.Active(d.CharacterName, DateTime.UtcNow);
+            _shieldWatch.Hit(d.CharacterName, d.Amount, DateTime.UtcNow);
+            _droneWatch.Fighting(d.CharacterName, DateTime.UtcNow);
             // App's SignalUnderFire (S6): the under-fire border, on the UI thread.
             if (!d.SuppressUnderFire && UnderFire is { } fire && !string.IsNullOrEmpty(d.CharacterName)) Dispatcher.UIThread.Post(() => fire(d.CharacterName));
         };
-        _monitor.DamageDealt += d => { Stats.RecordDamage(d.CharacterName, d.Amount, false, d.IsNpc); _idleWatch.Active(d.CharacterName, DateTime.UtcNow); _shootingWatch.Shot(d.CharacterName, DateTime.UtcNow); };
+        _monitor.DamageDealt += d =>
+        {
+            Stats.RecordDamage(d.CharacterName, d.Amount, false, d.IsNpc);
+            _idleWatch.Active(d.CharacterName, DateTime.UtcNow);
+            _shootingWatch.Shot(d.CharacterName, DateTime.UtcNow);
+            if (_droneWatch.Enabled)
+            {
+                if (DroneWatch.IsDrone(d.Weapon, S.ExtraDroneNames)) _droneWatch.DroneHit(d.CharacterName, DateTime.UtcNow);
+                else _droneWatch.Fighting(d.CharacterName, DateTime.UtcNow);
+            }
+        };
         _monitor.OutgoingMiss += character => _shootingWatch.Shot(character, DateTime.UtcNow);
-        _monitor.TravelStarted += character => _shootingWatch.Disarm(character);
+        _monitor.DronesRecalled += character => _droneWatch.Disarm(character);
+        _monitor.TravelStarted += character => { _shootingWatch.Disarm(character); _droneWatch.Disarm(character); _shieldWatch.Forget(character); };
         _monitor.MiningYield += m => { Stats.RecordMining(m.CharacterName, m.Amount, m.MineType); _idleWatch.Active(m.CharacterName, DateTime.UtcNow); };
         _monitor.RepairReceived += r => { Stats.RecordRepair(r.CharacterName, r.Amount, r.IsIncoming, r.RepairType); _idleWatch.Active(r.CharacterName, DateTime.UtcNow); };
         _monitor.BountyReceived += b => { Stats.RecordBounty(b.CharacterName, b.Amount); _idleWatch.Active(b.CharacterName, DateTime.UtcNow); };
@@ -306,6 +323,35 @@ public sealed class Alerts : IDisposable
                 _shootingWatch.Enabled = true;
                 foreach (var alert in _shootingWatch.Check(utcNow, loggedIn, ShootingWatch.Seconds(S)))
                     Raise(utcNow, alert.Character, ShootingWatch.EventKey, ShootingWatch.Severity, alert.Text);
+            }
+        }
+        catch (Exception ex) { ErrorLog.Shared.Record(ex, "App", DateTime.Now); }
+        try
+        {
+            if (!EventOn(ShieldWatch.EventKey))
+            {
+                _shieldWatch.Enabled = false;
+            }
+            else
+            {
+                _shieldWatch.Configure(S.ShieldHpPerCharacter, ShieldWatch.Percent(S), ShieldWatch.Seconds(S));
+                _shieldWatch.Enabled = true;
+                foreach (var alert in _shieldWatch.Drain(loggedIn))
+                    Raise(utcNow, alert.Character, ShieldWatch.EventKey, ShieldWatch.Severity, alert.Text);
+            }
+        }
+        catch (Exception ex) { ErrorLog.Shared.Record(ex, "App", DateTime.Now); }
+        try
+        {
+            if (!EventOn(DroneWatch.EventKey))
+            {
+                _droneWatch.Enabled = false;
+            }
+            else
+            {
+                _droneWatch.Enabled = true;
+                foreach (var alert in _droneWatch.Check(utcNow, loggedIn, DroneWatch.Seconds(S)))
+                    Raise(utcNow, alert.Character, DroneWatch.EventKey, DroneWatch.Severity, alert.Text);
             }
         }
         catch (Exception ex) { ErrorLog.Shared.Record(ex, "App", DateTime.Now); }

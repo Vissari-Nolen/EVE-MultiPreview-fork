@@ -236,6 +236,8 @@ public partial class SettingsWindow
         ("neutralized","Capacitor Neutralized","critical",char.ConvertFromUtf32(0x1F534)), ("jammed","Jammed","warning",char.ConvertFromUtf32(0x1F7E0)),
         ("dps_high","Incoming DPS High","critical",char.ConvertFromUtf32(0x1F534)), ("reps_stopped","Reps Stopped","critical",char.ConvertFromUtf32(0x1F534)),
         ("stopped_shooting","Stopped Shooting","warning",char.ConvertFromUtf32(0x1F7E0)),
+        ("shield_damage","Heavy Shield Damage","critical",char.ConvertFromUtf32(0x1F534)),
+        ("drones_stopped","Drones Stopped","warning",char.ConvertFromUtf32(0x1F7E0)),
         ("client_memory","Client Memory High","warning",char.ConvertFromUtf32(0x1F7E0)),
         ("client_hung","Client Not Responding","critical",char.ConvertFromUtf32(0x1F534)),
         ("client_closed","Client Closed Unexpectedly","critical",char.ConvertFromUtf32(0x1F534)),

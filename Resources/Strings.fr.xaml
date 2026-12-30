@@ -3021,6 +3021,18 @@
     <sys:String x:Key="L.Pair.Allowed">Les commandes d'autres programmes sont activées</sys:String> <!-- draft -->
     <!-- Stopped shooting alert -->
     <sys:String x:Key="L.AlertEvt.stopped_shooting">Tir arrêté</sys:String> <!-- draft -->
+    <sys:String x:Key="L.AlertEvt.shield_damage">Heavy shield damage</sys:String> <!-- draft -->
+    <sys:String x:Key="L.AlertEvt.drones_stopped">Drones stopped</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.shieldPercent">Heavy shield damage: share of shield</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.shieldPercent.Desc">The damage taken within the window, as a percent of the character's maximum shield HP, that raises the alert.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.shieldSeconds">Heavy shield damage: window</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.shieldSeconds.Desc">The rolling window the damage taken is added up over.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.shieldHp">Heavy shield damage: max shield HP per character</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.shieldHp.Desc">One "Name=HP" per character, separated by ";" (for example "Main Pilot=4500; Alt Two=12000"). EVE's logs don't give a ship's shield, so a character without a number is never told.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.dronesStoppedSeconds">Drones stopped: grace period</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.dronesStoppedSeconds.Desc">How long a character's drones may go without a hit, while the character is still shot at or still shooting, before the alert is raised. EVE logs no damage to your own drones, so this is how drone trouble shows.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.extraDroneNames">Drones stopped: extra drone names</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.alerts.events.extraDroneNames.Desc">Drone names to count on top of the built-in list (light, medium, heavy and sentry combat drones and their faction versions), separated by ",".</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds">Tir arrêté : délai de grâce</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds.Desc">Durée après le dernier tir pendant laquelle un personnage peut cesser de tirer avant le déclenchement de l'alerte.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Title">Tir arrêté</sys:String> <!-- draft -->

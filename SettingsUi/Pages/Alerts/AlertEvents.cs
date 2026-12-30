@@ -57,6 +57,8 @@ public static partial class AlertEvents
         new AlertEventDef(Services.IdleWatch.EventKey, Services.IdleWatch.Severity, "client"),
         new AlertEventDef(Services.ClientReady.EventKey, Services.ClientReady.Severity, "client"),
         new AlertEventDef(Services.ShootingWatch.EventKey, Services.ShootingWatch.Severity, "combat"),
+        new AlertEventDef(Services.ShieldWatch.EventKey, Services.ShieldWatch.Severity, "combat"),
+        new AlertEventDef(Services.DroneWatch.EventKey, Services.DroneWatch.Severity, "combat"),
     };
 
     /// <summary>The events the log monitor reads from a log line only once the player has switched them on
@@ -107,6 +109,8 @@ public static class AlertFields
         : key == Services.IdleWatch.EventKey ? Services.IdleWatch.IsOn(s)
         : key == Services.ClientReady.EventKey ? Services.ClientReady.IsOn(s)
         : key == Services.ShootingWatch.EventKey ? Services.ShootingWatch.IsOn(s)
+        : key == Services.ShieldWatch.EventKey ? Services.ShieldWatch.IsOn(s)
+        : key == Services.DroneWatch.EventKey ? Services.DroneWatch.IsOn(s)
         : AlertEvents.IsOptIn(key) ? s.EnabledAlertTypes.TryGetValue(key, out var chosen) && chosen
         : !s.EnabledAlertTypes.TryGetValue(key, out var on) || on;
     public static void SetOn(AppSettings s, string key, bool on) => s.EnabledAlertTypes[key] = on;
@@ -115,8 +119,19 @@ public static class AlertFields
     public static bool Badge(AppSettings s, string key) => !s.BadgeOnThumbnailAlertTypes.TryGetValue(key, out var on) || on;
     public static void SetBadge(AppSettings s, string key, bool on) => s.BadgeOnThumbnailAlertTypes[key] = on;
 
-    /// <summary>ThumbnailManager.ApplyAlertBorder paints info alerts steady whatever is stored.</summary>
-    public static bool Steady(AppSettings s, AlertEventDef e) => e.Severity == AlertEvents.Info || s.AlertSolidBorder.GetValueOrDefault(e.Key);
+    /// <summary>Info events that blink by default (a stored choice still wins): an asteroid running out is worth a blink
+    /// while multiboxing miners.</summary>
+    public static IReadOnlyCollection<string> InfoBlinks { get; } = new HashSet<string>(StringComparer.Ordinal) { "mine_asteroid_depleted" };
+
+    /// <summary>Whether an event's border is painted steady rather than blinking. A stored choice wins for every severity
+    /// (info events may now blink too, at the info flash speed); without one, info events are steady except
+    /// <see cref="InfoBlinks"/>, and warning and critical events blink. Read by ThumbnailManager.ApplyAlertBorder and the
+    /// Linux app's flash.</summary>
+    public static bool Steady(AppSettings s, string key, string severity) =>
+        s.AlertSolidBorder.TryGetValue(key, out var stored) ? stored
+        : severity == AlertEvents.Info && !InfoBlinks.Contains(key);
+
+    public static bool Steady(AppSettings s, AlertEventDef e) => Steady(s, e.Key, e.Severity);
     public static void SetSteady(AppSettings s, string key, bool on) => s.AlertSolidBorder[key] = on;
 
     public const int MinLasts = 0, MaxLasts = 3600;

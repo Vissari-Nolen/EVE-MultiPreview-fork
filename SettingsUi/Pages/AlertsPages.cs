@@ -158,6 +158,13 @@ public static class AlertsPages
             // App reads it on its half-second timer while "Stopped shooting" is on (ShootingWatch.Seconds), so a change
             // only saves. Shown whether the event is on or not, as the combat numbers are.
             Combat("alerts.events.stoppedShootingSeconds", s => s.StoppedShootingSeconds, ShootingWatch.MinSeconds, ShootingWatch.MaxSeconds, "L.S.Unit.Sec"),
+            // "Heavy shield damage": App hands the three to ShieldWatch on its half-second timer, so a change only saves.
+            Combat("alerts.events.shieldPercent", s => s.ShieldDamagePercent, ShieldWatch.MinPercent, ShieldWatch.MaxPercent, "L.S.Unit.Percent"),
+            Combat("alerts.events.shieldSeconds", s => s.ShieldDamageSeconds, ShieldWatch.MinSeconds, ShieldWatch.MaxSeconds, "L.S.Unit.Sec"),
+            new SettingItem(Setting.Text("alerts.events.shieldHp", s => s.ShieldHpPerCharacter)),
+            // "Drones stopped": App reads both on its half-second timer and at each outgoing hit, so a change only saves.
+            Combat("alerts.events.dronesStoppedSeconds", s => s.DronesStoppedSeconds, DroneWatch.MinSeconds, DroneWatch.MaxSeconds, "L.S.Unit.Sec"),
+            new SettingItem(Setting.Text("alerts.events.extraDroneNames", s => s.ExtraDroneNames)),
             // IDEAS #45: App reads the three at each look while the event is on (MemoryOptions.Of), so a change only saves.
             // Shown whether the event is on or not, as the combat numbers are.
             Combat("alerts.events.memoryLimit", s => s.MemoryAlertMb, MemoryOptions.MinLimitMb, MemoryOptions.MaxLimitMb, "L.S.Unit.Mb"),

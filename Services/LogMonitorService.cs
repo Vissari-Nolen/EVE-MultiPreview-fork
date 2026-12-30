@@ -179,6 +179,7 @@ public sealed class LogMonitorService : IDisposable
     public event Action<DamageEvent>? DamageReceived;       // Player took damage
     public event Action<DamageEvent>? DamageDealt;          // Player dealt damage (for stat tracker)
     public event Action<string>? OutgoingMiss;              // Player's weapon/drone missed a target (English combat log)
+    public event Action<string>? DronesRecalled;            // "All drones returning to drone bay" (English), whether the alert is on or not
     public event Action<string>? TravelStarted;             // Character jumped, undocked, or followed a fleet warp/regroup (fires immediately, regardless of alert toggles/cooldowns)
     public event Action<RepairEvent>? RepairReceived;       // Player received remote repairs
     public event Action<MiningEvent>? MiningYield;          // Mining cycle completed
@@ -2386,6 +2387,8 @@ public sealed class LogMonitorService : IDisposable
         // ── Drones returning ((notify) tag + EVE's English recall line, IDEAS P13) ──
         // Off until switched on. Read from the English wording only: no pattern exists for the other client languages
         // (a custom rule of the player's own can match theirs).
+        if (notify && DronesRecalled != null && line.Contains(DronesReturningLine, StringComparison.Ordinal))
+            DronesRecalled(character);   // DroneWatch: a recall is on purpose, whether "Drones returning" is on or not
         if (_dronesOn && notify && line.Contains(DronesReturningLine, StringComparison.Ordinal))
         {
             _lastEventTime = Environment.TickCount64;
@@ -2644,7 +2647,9 @@ public sealed class LogMonitorService : IDisposable
                 Amount = amount,
                 SourceName = entityName,
                 CharacterName = character,
-                IsNpc = isNpc
+                IsNpc = isNpc,
+                // The weapon part of the line ("... - Hobgoblin II - Hits"): a drone's name for a drone's hit (DroneWatch).
+                Weapon = ExtractWeaponText(line, damageMatch.Index + damageMatch.Length),
             });
             return;
         }
@@ -2679,6 +2684,7 @@ public sealed class LogMonitorService : IDisposable
                 IsNpc = isNpc,
                 SuppressUnderFire = suppressSmartbomb || (PveMode && isNpc),   // PvE mode: a rat's hit is no news (#138)
                 Type = damageType,
+                Weapon = weaponText,
             });
 
             // PvE mode / ignore smartbomb damage: damage is recorded above, just don't trigger alert
@@ -3341,6 +3347,10 @@ public record DamageEvent
     /// in the EVE combat log (issue #11). Unknown for outgoing damage and for any
     /// entry whose weapon text doesn't match our keyword table.</summary>
     public DamageType Type { get; init; } = DamageType.Unknown;
+
+    /// <summary>The weapon part of the combat line (behind the target or attacker), "" when none could be read. For an
+    /// outgoing hit by a drone it is the drone's name, which is how DroneWatch tells drone hits from gun hits.</summary>
+    public string Weapon { get; init; } = "";
 }
 
 /// <summary>EVE's four damage types, plus Unknown for un-classifiable entries.</summary>
