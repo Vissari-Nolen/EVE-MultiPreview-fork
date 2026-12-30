@@ -261,6 +261,13 @@ public sealed class Alerts : IDisposable
             }
         };
         _monitor.OutgoingMiss += character => _shootingWatch.Shot(character, DateTime.UtcNow);
+        _monitor.OutgoingMissBy += (character, weapon) =>
+        {
+            // Drones stopped: a drone's miss means the drones are still out and shooting, as a hit does.
+            if (!_droneWatch.Enabled) return;
+            if (DroneWatch.IsDrone(weapon, S.ExtraDroneNames)) _droneWatch.DroneHit(character, DateTime.UtcNow);
+            else _droneWatch.Fighting(character, DateTime.UtcNow);
+        };
         _monitor.DronesRecalled += character => _droneWatch.Disarm(character);
         _monitor.TravelStarted += character => { _shootingWatch.Disarm(character); _droneWatch.Disarm(character); _shieldWatch.Forget(character); };
         _monitor.MiningYield += m => { Stats.RecordMining(m.CharacterName, m.Amount, m.MineType); _idleWatch.Active(m.CharacterName, DateTime.UtcNow); };

@@ -542,6 +542,13 @@ public partial class App : Application
                 }
             };
             _logMonitor.OutgoingMiss += (charName) => _shootingWatch.Shot(charName, DateTime.UtcNow);
+            _logMonitor.OutgoingMissBy += (charName, weapon) =>
+            {
+                // Drones stopped: a drone's miss means the drones are still out and shooting, as a hit does.
+                if (!_droneWatch.Enabled) return;
+                if (DroneWatch.IsDrone(weapon, _settings?.Settings.ExtraDroneNames)) _droneWatch.DroneHit(charName, DateTime.UtcNow);
+                else _droneWatch.Fighting(charName, DateTime.UtcNow);
+            };
             _logMonitor.DronesRecalled += (charName) => _droneWatch.Disarm(charName);
             _logMonitor.TravelStarted += (charName) =>
             {

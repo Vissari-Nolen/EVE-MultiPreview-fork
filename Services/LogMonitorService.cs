@@ -179,6 +179,7 @@ public sealed class LogMonitorService : IDisposable
     public event Action<DamageEvent>? DamageReceived;       // Player took damage
     public event Action<DamageEvent>? DamageDealt;          // Player dealt damage (for stat tracker)
     public event Action<string>? OutgoingMiss;              // Player's weapon/drone missed a target (English combat log)
+    public event Action<string, string>? OutgoingMissBy;    // The same miss with the weapon or drone after its last " - " ("" when none): DroneWatch
     public event Action<string>? DronesRecalled;            // "All drones returning to drone bay" (English), whether the alert is on or not
     public event Action<string>? TravelStarted;             // Character jumped, undocked, or followed a fleet warp/regroup (fires immediately, regardless of alert toggles/cooldowns)
     public event Action<RepairEvent>? RepairReceived;       // Player received remote repairs
@@ -2213,6 +2214,7 @@ public sealed class LogMonitorService : IDisposable
             if (own == OwnTag.Combat && IsOutgoingMissBody(body))
             {
                 OutgoingMiss?.Invoke(character);
+                if (OutgoingMissBy != null) OutgoingMissBy(character, OutgoingMissWeapon(body));
                 return;
             }
             // AHK L678: attack alert fires on BOTH damage hits (0xffcc0000) AND misses.
@@ -3174,6 +3176,14 @@ public sealed class LogMonitorService : IDisposable
     /// " Your &lt;weapon/drone&gt; misses &lt;target&gt; completely - &lt;weapon/drone&gt;".
     /// Rejects color markup (so pilot or ship names in hit/tackle/ewar lines cannot spoof it) and rejects incoming
     /// misses ("misses you completely").</summary>
+    /// <summary>The weapon or drone behind the last " - " of a bare English outgoing miss ("Your Hobgoblin II misses X
+    /// completely - Hobgoblin II"), "" when the line has none.</summary>
+    private static string OutgoingMissWeapon(ReadOnlySpan<char> body)
+    {
+        int dash = body.LastIndexOf(" - ".AsSpan(), StringComparison.Ordinal);
+        return dash < 0 ? "" : body[(dash + 3)..].Trim().ToString();
+    }
+
     private static bool IsOutgoingMissBody(ReadOnlySpan<char> body)
     {
         if (!body.StartsWith(" Your ".AsSpan(), StringComparison.Ordinal)) return false;
