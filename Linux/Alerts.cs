@@ -25,7 +25,8 @@ public sealed class Alerts : IDisposable
     private readonly XIdle _idle = new();
 
     // The events MultiPreview works out itself (AlertEvents.Derived), raised through StragglerAlerts.Raise as App raises them:
-    // "Left behind" (IDEAS #5), "Character idle" (#7), "Stopped shooting", "Client memory high" (#45), and the client ones handed in by the app.
+    // "Left behind" (IDEAS #5), "Character idle" (#7), "Stopped shooting", "Heavy shield damage", "Drones stopped", "Client memory high" (#45),
+    // and the client ones handed in by the app.
     private readonly StragglerWatch _stragglers = new();
     private readonly IdleWatch _idleWatch = new();
     private readonly ShootingWatch _shootingWatch = new();
@@ -288,11 +289,12 @@ public sealed class Alerts : IDisposable
         _monitor.SetSeverityCooldowns(LogMonitorService.SeverityWaits(S));
     }
 
-    /// <summary>Whether an event is on for everyone or (IDEAS #31) for some group: App's ClientEventOn / MemoryOn / IdleOn / ShootingOn.</summary>
+    /// <summary>Whether an event is on for everyone or (IDEAS #31) for some group: App's ClientEventOn / MemoryOn / IdleOn / ShootingOn / FollowShield / FollowDrones.</summary>
     public bool EventOn(string key) => SettingsUi.AlertFields.IsOn(S, key) || _profiles.OnForSomeone(key);
 
-    /// <summary>App's LookForStragglers, FollowIdle and FollowShooting, twice a second on the UI thread: a member a jump
-    /// wave left behind, a character that was working and stopped, or one that stopped shooting. A failure costs that
+    /// <summary>App's LookForStragglers, FollowIdle, FollowShooting, FollowShield and FollowDrones, twice a second on the UI thread:
+    /// a member a jump wave left behind, a character that was working and stopped, one that stopped shooting, one whose shield
+    /// took heavy damage, or one whose drones stopped hitting in a fight. A failure costs that
     /// look, never the timer.</summary>
     public void LookDerived(DateTime utcNow, IReadOnlyCollection<string> loggedIn)
     {

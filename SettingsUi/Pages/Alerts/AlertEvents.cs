@@ -47,7 +47,8 @@ public static partial class AlertEvents
     /// member a jump wave left behind (IDEAS #5, StragglerWatch), a client whose memory is high (IDEAS #45,
     /// MemoryWatch), a client frozen for 30 s or ended with an error code (IDEAS #22, ClientWatch and ClientExits), a
     /// character that was working and stopped (IDEAS #7, IdleWatch), a client whose character has just logged in (batch 13,
-    /// ClientReady), and a character that was shooting and stopped (ShootingWatch). App raises them, through the same dispatcher.</summary>
+    /// ClientReady), a character that was shooting and stopped (ShootingWatch), heavy shield damage (ShieldWatch) and drones
+    /// that stopped hitting in a fight (DroneWatch). App raises them, through the same dispatcher.</summary>
     public static IReadOnlyList<AlertEventDef> Derived { get; } = new[]
     {
         new AlertEventDef(Services.StragglerWatch.EventKey, Services.StragglerWatch.Severity, "travel"),
@@ -96,10 +97,11 @@ public static class AlertFields
 {
     // ── Event table (EnabledAlertTypes, BadgeOnThumbnailAlertTypes, AlertSolidBorder, AlertDurations, AlertColors) ──
 
-    /// <summary>LogMonitorService: a missing key is on (follow_warp and regroup have no default key). Thirteen events are
+    /// <summary>LogMonitorService: a missing key is on (follow_warp and regroup have no default key). Fifteen events are
     /// the other way round, off until switched on: "Left behind" (StragglerWatch.IsOn), "Client memory high"
     /// (MemoryWatch.IsOn), "Client not responding" and "Client closed unexpectedly" (ClientWatch.IsOn), "Character
-    /// idle" (IdleWatch.IsOn), "Client ready" (ClientReady.IsOn), "Stopped shooting" (ShootingWatch.IsOn), which
+    /// idle" (IdleWatch.IsOn), "Client ready" (ClientReady.IsOn), "Stopped shooting" (ShootingWatch.IsOn), "Heavy shield
+    /// damage" (ShieldWatch.IsOn), "Drones stopped" (DroneWatch.IsOn), which
     /// MultiPreview raises itself, and the six of IDEAS #4, #27, #28 and P13 and P109 (AlertEvents.OptIn), for which the log monitor
     /// has the same rule (EwarLines.Bits, CombatWatch.Bits, LogMonitorService.DronesReturning, IdleLogi.EventKey).</summary>
     public static bool IsOn(AppSettings s, string key) =>
