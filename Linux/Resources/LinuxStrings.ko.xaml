@@ -63,7 +63,7 @@
     <sys:String x:Key="L.Linux.Help.Language">**자동**은 MultiPreview가 지원하면 데스크톱 언어를 사용하고, 아니면 영어를 사용해요.&#x0A;&#x0A;영어 이외의 번역은 기계로 초안을 작성했어요. 어색한 부분이 있으면 GitHub에 알려 주세요. 다음 릴리스에서 고치겠어요.&#x0A;&#x0A;**설정 창 크기**는 이 창만 바꾸고 썸네일은 바꾸지 않아요.</sys:String>
     <sys:String x:Key="L.Linux.Help.GeneralIntro">언어, 이 창의 크기, MultiPreview가 시작할 때 할 일을 골라요.</sys:String>
     <sys:String x:Key="L.Linux.Help.Startup">**MultiPreview 시작 시**는 이 창도 함께 열지 정해요. 최소화를 고르면 EVE를 가리지 않고 바로 쓸 수 있어요.&#x0A;&#x0A;로그인할 때 MultiPreview를 시작하려면 데스크톱의 자동 시작 프로그램에 추가하세요.</sys:String>
-    <sys:String x:Key="L.Linux.Help.Severity">모든 이벤트는 **치명**, **경고**, **정보** 중 하나예요. 심각도마다 색, 깜빡임 속도, 그 알림이 데스크톱 알림을 표시할지 여부가 있어요. 정보 알림은 깜빡이지 않고 그대로 켜져 있어요.</sys:String>
+    <sys:String x:Key="L.Linux.Help.Severity">모든 이벤트는 **치명**, **경고**, **정보** 중 하나예요. 심각도마다 색, 깜빡임 속도, 그 알림이 데스크톱 알림을 표시할지 여부가 있어요. 정보 알림은 이벤트 표에서 **고정**을 해제하지 않는 한 그대로 켜져 있어요(소행성 고갈은 기본적으로 깜빡여요).</sys:String> <!-- draft -->
     <sys:String x:Key="L.Linux.Help.Clicks">그냥 클릭하면 그 클라이언트로 전환해요. **Ctrl+클릭**(양쪽 Ctrl 키 모두)과 **Shift+클릭**으로는 대신 최소화하거나 순환할 때 건너뛸 수 있어요. Ctrl은 EVE의 대상 고정 키이기도 하니 플레이 방식에 맞는 것을 고르세요.&#x0A;&#x0A;**캐릭터별 색상 사용**은 각 캐릭터 페이지에서 정한 테두리와 글자 색을 켜요.</sys:String>
     <!-- S7: the stats overlay -->
     <sys:String x:Key="L.Linux.Help.StatsLogging">**통계를 CSV 파일로 저장**를 켜면 MultiPreview가 로그 폴더에 캐릭터별로 하루에 파일 하나를 기록해요(스프레드시트용). 보관 기간보다 오래된 파일은 MultiPreview를 시작할 때 삭제되며, 0일이면 모든 파일을 보관해요. 로그 기록을 켜고 끄는 것은 바로 적용되고, 새 보관 기간은 다음 시작부터 적용돼요.</sys:String>

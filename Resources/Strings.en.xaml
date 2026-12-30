@@ -1593,7 +1593,7 @@
     <sys:String x:Key="L.S.Sev.critical">Critical</sys:String>
     <sys:String x:Key="L.S.Sev.warning">Warning</sys:String>
     <sys:String x:Key="L.S.Sev.info">Info</sys:String>
-    <sys:String x:Key="L.S.Events.Note">Lasts: empty uses the severity's time (critical 8 s, warning 6 s, info 4 s); 0 keeps the alert until you switch to that client. Badge needs the count badge on (Look &amp; severity). Info alerts are always steady.</sys:String>
+    <sys:String x:Key="L.S.Events.Note">Lasts: empty uses the severity's time (critical 8 s, warning 6 s, info 4 s); 0 keeps the alert until you switch to that client. Badge needs the count badge on (Look &amp; severity). Info alerts are steady unless you untick Steady.</sys:String>
     <sys:String x:Key="L.S.Events.LastsError">Enter seconds from {0} to {1}, or leave it empty for the severity's time.</sys:String>
     <sys:String x:Key="L.S.Events.PickColour">Pick a colour for {0}</sys:String>
     <sys:String x:Key="L.S.Events.ResetColour">Use the severity colour for {0}</sys:String>
@@ -1601,7 +1601,7 @@
     <sys:String x:Key="L.S.Events.BadgeFor">Badge for {0}</sys:String>
     <sys:String x:Key="L.S.Events.SteadyFor">Steady border for {0}</sys:String>
     <sys:String x:Key="L.S.Events.OnFor">{0} on</sys:String>
-    <sys:String x:Key="L.S.Events.InfoSteady">Info alerts are always steady.</sys:String>
+    <sys:String x:Key="L.S.Events.InfoSteady">Info alerts are steady unless you untick Steady (Asteroid depleted blinks by default).</sys:String>
     <sys:String x:Key="L.S.Unit.Sec">s</sys:String>
     <sys:String x:Key="L.Help.alerts.events.Intro">MultiPreview reads the log files EVE writes for each client and raises an alert when something happens: you're shot at, scrambled, invited, a rock runs dry. An alert flashes that client's thumbnail and can also badge it, write what happened on it, play a sound and show a toast.</sys:String>
     <sys:String x:Key="L.Help.alerts.events.logs.Title">Where alerts come from</sys:String>
@@ -1631,7 +1631,7 @@
     <sys:String x:Key="L.S.Severity.ColColour">Colour</sys:String>
     <sys:String x:Key="L.S.Severity.ColFlash">Flash speed</sys:String>
     <sys:String x:Key="L.S.Severity.ColHub">Toast in the alert hub</sys:String>
-    <sys:String x:Key="L.S.Severity.InfoSteady">Always steady</sys:String>
+    <sys:String x:Key="L.S.Severity.InfoSteady">Steady unless set to blink</sys:String>
     <sys:String x:Key="L.S.Severity.Note">The colour is used by every event without its own colour (Events). Flash speed is how fast the border blinks: lower is faster. Toasts show only while the alert hub is on (Alert hub).</sys:String>
     <sys:String x:Key="L.S.Severity.PickColour">Pick a colour for {0} alerts</sys:String>
     <sys:String x:Key="L.S.Severity.FlashFor">Flash speed for {0} alerts</sys:String>
@@ -1645,7 +1645,7 @@
     <sys:String x:Key="L.Help.alerts.look.thumbnail.Title">On the thumbnail</sys:String>
     <sys:String x:Key="L.Help.alerts.look.thumbnail.Body">An alert flashes a band just inside the thumbnail's border, so you can still see which client is active.&#x0A;- **Pulse strength** softens the colour; **Alert border width** sets the band (0 turns it off).&#x0A;- The **count badge** counts alerts until you switch to that client.&#x0A;- **Write what happened** puts the event's name on the thumbnail in the alert's colour.</sys:String>
     <sys:String x:Key="L.Help.alerts.look.severity.Title">Severities</sys:String>
-    <sys:String x:Key="L.Help.alerts.look.severity.Body">Every event is **critical**, **warning** or **info**. Each severity has a colour, a flash speed and a choice of whether its alerts show a toast in the alert hub. Info alerts don't blink: they stay steady.</sys:String>
+    <sys:String x:Key="L.Help.alerts.look.severity.Body">Every event is **critical**, **warning** or **info**. Each severity has a colour, a flash speed and a choice of whether its alerts show a toast in the alert hub. Info alerts stay steady unless you untick **Steady** for them in the event table (Asteroid depleted blinks by default).</sys:String>
     <sys:String x:Key="L.Help.alerts.look.colorBlind.Title">Colour-blind mode</sys:String>
     <sys:String x:Key="L.Help.alerts.look.colorBlind.Body">Colour-blind mode switches to the Wong palette, colours that stay distinct for every kind of colour blindness. It replaces the alert, highlight, thumbnail text, login mark and stats colours and removes per-event colours, so it asks first. Turning it off gives back the colours you had before. If it was turned on in an older version of MultiPreview, turning it off sets the standard colours.</sys:String>
     <!-- Alerts › Sounds and Alert hub (Plan 3c) -->
@@ -3034,4 +3034,8 @@
     <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds.Desc">How long after the last shot a character may go without shooting before the alert is raised.</sys:String>
     <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Title">Stopped shooting</sys:String>
     <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Body">**Stopped shooting** tells you a character that was firing has stopped — a target died, weapons deactivated, or ammo ran out. Turn it on in the event table (under Combat), or switch it on for a single group under **Alerts per group** (for example, your DPS group); it is off until you do.&#x0A;&#x0A;- A character is armed as soon as it deals damage (PvP or PvE, in any EVE language) or fires a missed shot (English client). A character that has not shot since login is never alerted.&#x0A;- **Grace period** (3 to 300 seconds, default 15 seconds) lets slow weapons, missile flight time, and target switching pass without raising a false alert.&#x0A;- The alert fires once per lull and re-arms the next time the character shoots.&#x0A;- Jumping into another system, undocking, taking a fleet warp or regroup, or logging out disarms the character so travelling does not alert. EVE does not log solo warps or docking, so ending a fight without jumping or fleet-warping raises at most one alert until you shoot again.</sys:String>
+    <sys:String x:Key="L.Help.alerts.events.shieldDamage.Title">Heavy shield damage</sys:String>
+    <sys:String x:Key="L.Help.alerts.events.shieldDamage.Body">**Heavy shield damage** tells you a character is losing its shield fast: the damage it takes within the **window** (1 to 120 seconds, default 10 seconds) reaches a **share of shield** (1 to 500 percent, default 30 percent) of that character's maximum shield HP. Turn it on in the event table (under Combat), or for a single group under **Alerts per group**; it is off until you do.&#x0A;&#x0A;- EVE's logs give the damage of every incoming hit, NPC hits included, but never a ship's shield, so type each character's maximum shield HP under **max shield HP per character**, as &quot;Name=HP&quot; separated by &quot;;&quot; (for example &quot;Main Pilot=4500; Alt Two=12000&quot;). A character without a number is never told.&#x0A;- It is critical. It is told once per streak and is told again only after the damage in the window has fallen below half the threshold, so a long fight does not repeat it on every hit.&#x0A;- Jumping into another system, undocking, or taking a fleet warp or regroup forgets the streak.</sys:String>
+    <sys:String x:Key="L.Help.alerts.events.dronesStopped.Title">Drones stopped</sys:String>
+    <sys:String x:Key="L.Help.alerts.events.dronesStopped.Body">**Drones stopped** tells you a character's drones have stopped hitting while the fight goes on: they died, lost their target, or are stuck on a far rat. Turn it on in the event table (under Combat), or for a single group under **Alerts per group**; it is off until you do.&#x0A;&#x0A;- EVE's logs have no line for damage done to your own drones, so this is a stand-in: a character is armed when its drones land a hit, and the alert is raised once when no drone hit has been logged for the **grace period** (3 to 120 seconds, default 10 seconds) while the character is still being shot or its own guns or missiles still hit. A cleared room raises nothing.&#x0A;- Drones are known by the weapon name in your hit lines: light, medium, heavy and sentry combat drones and their faction versions are built in. Add others, or the names your game language uses, under **extra drone names**, separated by &quot;,&quot;.&#x0A;- It is a warning, raised once until the drones hit again. Recalling drones (&quot;All drones returning to drone bay&quot;), jumping into another system, undocking, or taking a fleet warp or regroup disarms the character.</sys:String>
 </ResourceDictionary>
