@@ -1594,7 +1594,7 @@
     <sys:String x:Key="L.S.Sev.critical">치명</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sev.warning">경고</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sev.info">정보</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Events.Note">지속: 비워 두면 심각도의 시간을 사용해요(치명 8초, 경고 6초, 정보 4초). 0이면 해당 클라이언트로 전환할 때까지 알림을 유지해요. 배지를 쓰려면 카운트 배지가 켜져 있어야 해요(모양 &amp; 심각도). 정보 알림은 항상 고정이에요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Events.Note">Lasts: empty uses the severity's time (critical 8 s, warning 6 s, info 4 s); 0 keeps the alert until you switch to that client. Badge needs the count badge on (Look &amp; severity). Info alerts are steady unless you untick Steady.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.LastsError">{0}에서 {1} 사이의 초를 입력하거나, 비워 두면 심각도의 시간을 사용해요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.PickColour">{0}의 색상 선택</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.ResetColour">{0}에 심각도 색상 사용</sys:String> <!-- draft -->
@@ -1602,7 +1602,7 @@
     <sys:String x:Key="L.S.Events.BadgeFor">{0}의 배지</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.SteadyFor">{0}의 고정 테두리</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.OnFor">{0} 켜짐</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Events.InfoSteady">정보 알림은 항상 고정이에요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Events.InfoSteady">Info alerts are steady unless you untick Steady (Asteroid depleted blinks by default).</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Unit.Sec">초</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.Intro">MultiPreview는 EVE가 각 클라이언트에 기록하는 로그 파일을 읽고, 공격받음, 스크램됨, 초대받음, 바위 고갈 같은 일이 생기면 알림을 띄워요. 알림은 해당 클라이언트의 썸네일을 깜빡이게 하며, 배지를 달고, 일어난 일을 적고, 소리를 재생하고, 토스트를 표시할 수도 있어요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.logs.Title">알림이 오는 곳</sys:String> <!-- draft -->
@@ -1632,7 +1632,7 @@
     <sys:String x:Key="L.S.Severity.ColColour">색</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Severity.ColFlash">깜박임 속도</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Severity.ColHub">알림 허브에 토스트 표시</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Severity.InfoSteady">항상 고정</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Severity.InfoSteady">Steady unless set to blink</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Severity.Note">자체 색이 없는 이벤트는 모두 이 색을 써요(이벤트). 깜박임 속도는 테두리가 깜박이는 빠르기이며, 낮을수록 빨라요. 토스트는 알림 허브가 켜져 있을 때만 표시돼요(알림 허브).</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Severity.PickColour">{0} 알림 색 선택</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Severity.FlashFor">{0} 알림의 깜박임 속도</sys:String> <!-- draft -->
@@ -1646,7 +1646,7 @@
     <sys:String x:Key="L.Help.alerts.look.thumbnail.Title">썸네일에서</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.look.thumbnail.Body">알림은 썸네일 테두리 바로 안쪽의 띠를 깜박여서, 어느 클라이언트가 활성인지 계속 볼 수 있어요.&#x0A;- **펄스 강도**는 색을 부드럽게 하고, **알림 테두리 두께**는 띠를 정해요(0이면 끔).&#x0A;- **카운트 배지**는 해당 클라이언트로 전환할 때까지 알림을 세요.&#x0A;- **일어난 일 표시**는 이벤트 이름을 알림 색으로 썸네일에 표시해요.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.look.severity.Title">심각도</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.alerts.look.severity.Body">모든 이벤트는 **치명**, **경고** 또는 **정보**예요. 심각도마다 색, 깜박임 속도, 알림 허브에 토스트를 띄울지 여부를 정할 수 있어요. 정보 알림은 깜박이지 않고 고정되어 있어요.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.look.severity.Body">Every event is **critical**, **warning** or **info**. Each severity has a colour, a flash speed and a choice of whether its alerts show a toast in the alert hub. Info alerts stay steady unless you untick **Steady** for them in the event table (Asteroid depleted blinks by default).</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.look.colorBlind.Title">색맹 모드</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.look.colorBlind.Body">색맹 모드는 Wong 팔레트로 전환해요. 어떤 종류의 색맹이든 구분이 유지되는 색이에요. 알림, 강조, 썸네일 텍스트, 로그인 표시, 통계 색을 바꾸고 이벤트별 색을 지우기 때문에 먼저 물어요. 끄면 켜기 전의 색이 돌아와요. 예전 버전의 MultiPreview에서 켠 경우에는 끄면 표준 색이 적용돼요.</sys:String> <!-- draft -->
     <!-- Alerts › Sounds and Alert hub (Plan 3c) -->
@@ -3035,4 +3035,8 @@
     <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds.Desc">마지막 사격 후 알림이 울리기까지 사격이 없어도 되는 시간입니다.</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Title">사격 중단</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Body">**사격 중단**은 공격 중이던 캐릭터가 사격을 멈췄을 때(타깃 처치, 무장 비활성화, 탄약 소진 등) 알려줍니다. 이벤트 표(전투)나 **그룹별 알림**(예: DPS 그룹)에서 켜세요(기본값 꺼짐).&#x0A;&#x0A;- 피해를 주거나(PvP·PvE, 모든 EVE 언어 지원) 빗나간 사격(영어 클라이언트)이 기록되면 감지가 시작됩니다. 로그인 후 한 번도 사격하지 않은 캐릭터에는 알림이 울리지 않습니다.&#x0A;- **유예 시간**(3~300초, 기본값 15초)으로 느린 무기 주기, 미사일 비행 시간, 타깃 전환 중의 오탐을 방지합니다.&#x0A;- 중단당 한 번 알림이 울리며 다음 사격 시 다시 활성화됩니다.&#x0A;- 성계 점프, 출항, 플릿 워프, 리그룹, 로그아웃 시 감지가 해제되어 이동 중에는 알림이 울리지 않습니다. EVE는 단독 워프나 입항을 기록하지 않으므로, 점프나 플릿 워프 없이 전투를 마치면 다시 사격할 때까지 최대 한 번만 알림이 울립니다.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.shieldDamage.Title">Heavy shield damage</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.shieldDamage.Body">**Heavy shield damage** tells you a character is losing its shield fast: the damage it takes within the **window** (1 to 120 seconds, default 10 seconds) reaches a **share of shield** (1 to 500 percent, default 30 percent) of that character's maximum shield HP. Turn it on in the event table (under Combat), or for a single group under **Alerts per group**; it is off until you do.&#x0A;&#x0A;- EVE's logs give the damage of every incoming hit, NPC hits included, but never a ship's shield, so type each character's maximum shield HP under **max shield HP per character**, as &quot;Name=HP&quot; separated by &quot;;&quot; (for example &quot;Main Pilot=4500; Alt Two=12000&quot;). A character without a number is never told.&#x0A;- It is critical. It is told once per streak and is told again only after the damage in the window has fallen below half the threshold, so a long fight does not repeat it on every hit.&#x0A;- Jumping into another system, undocking, or taking a fleet warp or regroup forgets the streak.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.dronesStopped.Title">Drones stopped</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.dronesStopped.Body">**Drones stopped** tells you a character's drones have stopped hitting while the fight goes on: they died, lost their target, or are stuck on a far rat. Turn it on in the event table (under Combat), or for a single group under **Alerts per group**; it is off until you do.&#x0A;&#x0A;- EVE's logs have no line for damage done to your own drones, so this is a stand-in: a character is armed when its drones land a hit, and the alert is raised once when no drone hit has been logged for the **grace period** (3 to 120 seconds, default 10 seconds) while the character is still being shot or its own guns or missiles still hit. A cleared room raises nothing.&#x0A;- Drones are known by the weapon name in your hit lines: light, medium, heavy and sentry combat drones and their faction versions are built in. Add others, or the names your game language uses, under **extra drone names**, separated by &quot;,&quot;.&#x0A;- It is a warning, raised once until the drones hit again. Recalling drones (&quot;All drones returning to drone bay&quot;), jumping into another system, undocking, or taking a fleet warp or regroup disarms the character.</sys:String> <!-- draft -->
 </ResourceDictionary>

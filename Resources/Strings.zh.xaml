@@ -1611,7 +1611,7 @@
     <sys:String x:Key="L.S.Sev.critical">严重</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sev.warning">警告</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Sev.info">信息</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Events.Note">持续：留空使用该严重程度的时间（严重 8 秒，警告 6 秒，信息 4 秒）；0 表示保留警报直到你切换到该客户端。角标需要开启计数角标（外观 &amp; 严重程度）。信息警报始终常亮。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Events.Note">Lasts: empty uses the severity's time (critical 8 s, warning 6 s, info 4 s); 0 keeps the alert until you switch to that client. Badge needs the count badge on (Look &amp; severity). Info alerts are steady unless you untick Steady.</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.LastsError">请输入 {0} 到 {1} 之间的秒数，或留空使用该严重程度的时间。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.PickColour">为 {0} 选择颜色</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.ResetColour">为 {0} 使用严重程度颜色</sys:String> <!-- draft -->
@@ -1619,7 +1619,7 @@
     <sys:String x:Key="L.S.Events.BadgeFor">{0} 的角标</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.SteadyFor">{0} 的常亮边框</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Events.OnFor">{0} 开启</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Events.InfoSteady">信息警报始终常亮。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Events.InfoSteady">Info alerts are steady unless you untick Steady (Asteroid depleted blinks by default).</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Unit.Sec">秒</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.Intro">MultiPreview 会读取 EVE 为每个客户端写入的日志文件，并在发生事件时触发警报：你被攻击、被扰断、被邀请，或矿石被采空。警报会让该客户端的缩略图闪烁，还可以加上角标、写出发生了什么、播放声音并显示通知。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.logs.Title">警报从哪里来</sys:String> <!-- draft -->
@@ -1649,7 +1649,7 @@
     <sys:String x:Key="L.S.Severity.ColColour">颜色</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Severity.ColFlash">闪烁速度</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Severity.ColHub">在警报中心弹出提示</sys:String> <!-- draft -->
-    <sys:String x:Key="L.S.Severity.InfoSteady">始终常亮</sys:String> <!-- draft -->
+    <sys:String x:Key="L.S.Severity.InfoSteady">Steady unless set to blink</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Severity.Note">没有自己颜色的事件都使用这里的颜色（事件）。闪烁速度是边框闪烁的快慢：数值越小越快。只有警报中心开启时才会弹出提示（警报中心）。</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Severity.PickColour">为{0}警报选择颜色</sys:String> <!-- draft -->
     <sys:String x:Key="L.S.Severity.FlashFor">{0}警报的闪烁速度</sys:String> <!-- draft -->
@@ -1663,7 +1663,7 @@
     <sys:String x:Key="L.Help.alerts.look.thumbnail.Title">缩略图上</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.look.thumbnail.Body">警报会在缩略图边框内侧闪烁一条色带，这样你仍能看出哪个客户端处于活动状态。&#x0A;- **脉冲强度**让颜色更柔和；**警报边框宽度**设置色带宽度（0 为关闭）。&#x0A;- **计数角标**统计警报数量，直到你切换到该客户端。&#x0A;- **写出发生了什么**会用警报颜色在缩略图上显示事件名称。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.look.severity.Title">严重程度</sys:String> <!-- draft -->
-    <sys:String x:Key="L.Help.alerts.look.severity.Body">每个事件都是**严重**、**警告**或**信息**。每种严重程度有颜色、闪烁速度，以及其警报是否在警报中心弹出提示的选项。信息警报不闪烁，保持常亮。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.look.severity.Body">Every event is **critical**, **warning** or **info**. Each severity has a colour, a flash speed and a choice of whether its alerts show a toast in the alert hub. Info alerts stay steady unless you untick **Steady** for them in the event table (Asteroid depleted blinks by default).</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.look.colorBlind.Title">色盲模式</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.look.colorBlind.Body">色盲模式会切换到 Wong 调色板，这组颜色对各类色盲都能保持区分。它会替换警报、高亮、缩略图文字、登录标记和统计颜色，并移除单个事件的颜色，所以会先询问。关闭后会还给你开启前的颜色。如果它是在旧版 MultiPreview 中开启的，关闭后会设置标准颜色。</sys:String> <!-- draft -->
     <!-- Alerts › Sounds and Alert hub (Plan 3c) -->
@@ -3052,4 +3052,8 @@
     <sys:String x:Key="L.S.alerts.events.stoppedShootingSeconds.Desc">最后一次开火后经过多久未再开火时触发警报。</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Title">停止开火</sys:String> <!-- draft -->
     <sys:String x:Key="L.Help.alerts.events.stoppedShooting.Body">**停止开火**会在原本正在攻击的角色停止射击时提醒你（例如目标被击毁、武器关闭或弹药耗尽）。请在事件表（战斗）或**按分组设置警报**（例如你的 DPS 分组）中启用；默认关闭。&#x0A;&#x0A;- 角色造成伤害（PvP 或 PvE，任意 EVE 语言）或发生未命中射击（英文客户端）后即开始监控。自登录后从未开火的角色永远不会触发警报。&#x0A;- **宽限时间**（3 至 300 秒，默认 15 秒）可避免因长循环武器、导弹飞行或切换目标而误报。&#x0A;- 每次停火只触发一次警报，下次开火后重新武装。&#x0A;- 跳跃至其他星系、出站、舰队跃迁、集结或退出登录会解除监控，避免赶路时误报。EVE 不会记录单人跃迁或进站，因此在没有跳跃或舰队跃迁的情况下结束战斗，在下次开火前最多只会触发一次警报。</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.shieldDamage.Title">Heavy shield damage</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.shieldDamage.Body">**Heavy shield damage** tells you a character is losing its shield fast: the damage it takes within the **window** (1 to 120 seconds, default 10 seconds) reaches a **share of shield** (1 to 500 percent, default 30 percent) of that character's maximum shield HP. Turn it on in the event table (under Combat), or for a single group under **Alerts per group**; it is off until you do.&#x0A;&#x0A;- EVE's logs give the damage of every incoming hit, NPC hits included, but never a ship's shield, so type each character's maximum shield HP under **max shield HP per character**, as &quot;Name=HP&quot; separated by &quot;;&quot; (for example &quot;Main Pilot=4500; Alt Two=12000&quot;). A character without a number is never told.&#x0A;- It is critical. It is told once per streak and is told again only after the damage in the window has fallen below half the threshold, so a long fight does not repeat it on every hit.&#x0A;- Jumping into another system, undocking, or taking a fleet warp or regroup forgets the streak.</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.dronesStopped.Title">Drones stopped</sys:String> <!-- draft -->
+    <sys:String x:Key="L.Help.alerts.events.dronesStopped.Body">**Drones stopped** tells you a character's drones have stopped hitting while the fight goes on: they died, lost their target, or are stuck on a far rat. Turn it on in the event table (under Combat), or for a single group under **Alerts per group**; it is off until you do.&#x0A;&#x0A;- EVE's logs have no line for damage done to your own drones, so this is a stand-in: a character is armed when its drones land a hit, and the alert is raised once when no drone hit has been logged for the **grace period** (3 to 120 seconds, default 10 seconds) while the character is still being shot or its own guns or missiles still hit. A cleared room raises nothing.&#x0A;- Drones are known by the weapon name in your hit lines: light, medium, heavy and sentry combat drones and their faction versions are built in. Add others, or the names your game language uses, under **extra drone names**, separated by &quot;,&quot;.&#x0A;- It is a warning, raised once until the drones hit again. Recalling drones (&quot;All drones returning to drone bay&quot;), jumping into another system, undocking, or taking a fleet warp or regroup disarms the character.</sys:String> <!-- draft -->
 </ResourceDictionary>

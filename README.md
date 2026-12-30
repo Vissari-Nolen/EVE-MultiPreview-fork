@@ -18,10 +18,26 @@ EVE MultiPreview is a free app for players who run several EVE Online clients. I
 - **One file.** No installer and no .NET to install; it carries everything it needs.
 - **Plays fair.** One key press is one action in one client. See [Fair play](#fair-play).
 
+## Fork additions
+
+This is a fork of [EVE MultiPreview](https://github.com/CJKondur/EVE-MultiPreview) by CJ Kondur (MIT). It adds:
+
+- **Heavy shield damage** (critical): the damage a character takes within a rolling window (default 10 s) reaches a share of its maximum shield HP (default 30 %). NPC hits count, also in PVE mode. EVE's logs never give a ship's shield, so you type it per character, as `Name=HP; Name2=HP`. Told once per streak; told again after the damage in the window drops below half the threshold.
+- **Drones stopped** (warning): your drones were hitting and have gone quiet for the grace period (default 10 s) while the character is still being shot or still shooting. EVE's logs have no line for damage done to your own drones, so this is a proxy for drones dying, losing their target or getting stuck, not a drone damage alert. Drones are recognised by name in your hit lines (the combat drones and their faction versions are built in; add others under **extra drone names**). Recalling drones, jumping, undocking or a fleet warp disarms it; a cleared room raises nothing.
+- **Blinking info alerts:** info events can now blink if you untick **Steady** for them. **Asteroid depleted** blinks by default.
+
+**Multiboxing abyssals:**
+
+1. Alerts › Events, event table: turn on **Under attack**, **Heavy shield damage** and **Drones stopped** (the last two are under Combat and off until you do). Leave **PVE mode** off, or Under attack stays silent for NPC hits.
+2. Give each of those events its own colour in the table, and its own sound under Alerts › Sounds.
+3. Type each character's maximum shield HP in **Heavy shield damage: max shield HP per character**, and set the share and window to taste.
+
+
 ---
 
 ## Contents
 
+- [Fork additions](#fork-additions)
 - [Install](#install)
 - [Getting started](#getting-started)
 - [Features](#features)
@@ -97,7 +113,7 @@ The tray menu has the quick toggles: pause hotkeys, do not disturb, focus mode, 
 
 Read from EVE's own chat and game logs, so they work for every client, not just the one in front.
 
-- **25 events**, including under attack, warp scrambled, decloaked, neutralized, jammed, reps stopped, left behind, fleet invite, cargo full, asteroid depleted and client not responding.
+- **27 events**, including under attack, warp scrambled, decloaked, neutralized, jammed, reps stopped, left behind, fleet invite, cargo full, asteroid depleted and client not responding.
 - **Three severities** (critical, warning, info), each with its own colour, thumbnail border, badge and text.
 - **Sounds:** your own files or built-in tones, per group if you like. Also spoken alerts, Windows notifications, and **Discord webhooks** to get alerts on your phone.
 - **Alert hub** with toasts, enlarge-on-alert, repeating critical alerts, snooze, do not disturb and quiet hours.

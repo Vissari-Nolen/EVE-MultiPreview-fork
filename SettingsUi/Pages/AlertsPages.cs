@@ -36,6 +36,8 @@ public static class AlertsPages
             "alerts.events.dpsThreshold", "alerts.events.dpsSeconds", "alerts.events.repsSeconds", "alerts.events.combatNote",
         }),
         new HelpTopic(EventsId, "stoppedShooting", new[] { "alerts.events.stoppedShootingSeconds" }),
+        new HelpTopic(EventsId, "shieldDamage", new[] { "alerts.events.shieldPercent", "alerts.events.shieldSeconds", "alerts.events.shieldHp" }),
+        new HelpTopic(EventsId, "dronesStopped", new[] { "alerts.events.dronesStoppedSeconds", "alerts.events.extraDroneNames" }),
         new HelpTopic(EventsId, "memory", new[] { "alerts.events.memoryLimit", "alerts.events.memoryGrowth", "alerts.events.memoryMinutes" }),
         new HelpTopic(EventsId, "clientStops", new[] { "alerts.events.clientNote" }),
         new HelpTopic(EventsId, "idle", new[] { "alerts.events.idleMinutes" }),
