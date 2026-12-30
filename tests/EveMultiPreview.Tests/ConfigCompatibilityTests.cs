@@ -88,6 +88,9 @@ public class ConfigCompatibilityTests
         ("DpsAlertSeconds", "10"),
         ("RepsStoppedSeconds", "10"),
         ("StoppedShootingSeconds", "15"),
+        // Heavy shield damage and Drones stopped, each at its default in a file without it:
+        ("ShieldDamagePercent", "30"), ("ShieldDamageSeconds", "10"), ("ShieldHpPerCharacter", "\"\""),
+        ("DronesStoppedSeconds", "10"), ("ExtraDroneNames", "\"\""),
         ("PushAlerts", "0"), ("PushAlertsFrom", "0"), ("PushOnlyWhenAway", "1"), ("PushDiscordWebhook", "\"\""),
         // IDEAS batch 8 (Plan 12), each off or at its default in a file without it:
         ("KeepPcAwake", "0"),

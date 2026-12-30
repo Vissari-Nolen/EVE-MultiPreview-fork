@@ -43,7 +43,15 @@ public class AlertEventsPageTests : IDisposable
         Assert.False(AlertFields.IsOn(s, "mine_cargo_full"));     // off by default
         Assert.True(AlertFields.Badge(s, "attack"));              // missing = on
         Assert.False(AlertFields.Steady(s, regroup));
-        Assert.True(AlertFields.Steady(s, AlertEvents.Find("system_change")));   // info is always painted steady
+        Assert.True(AlertFields.Steady(s, AlertEvents.Find("system_change")));   // info is painted steady by default
+        Assert.False(AlertFields.Steady(s, AlertEvents.Find("mine_asteroid_depleted")));   // except an asteroid running out, which blinks
+        AlertFields.SetSteady(s, "system_change", false);
+        AlertFields.SetSteady(s, "mine_asteroid_depleted", true);
+        AlertFields.SetSteady(s, "regroup", true);
+        Assert.False(AlertFields.Steady(s, AlertEvents.Find("system_change")));  // a stored choice wins for every severity
+        Assert.True(AlertFields.Steady(s, AlertEvents.Find("mine_asteroid_depleted")));
+        Assert.True(AlertFields.Steady(s, regroup));
+        s.AlertSolidBorder.Clear();
         s.AlertDurations["decloak"] = -1;
         Assert.Null(AlertFields.Lasts(s, "decloak"));             // a negative is the severity's time
         Assert.Equal("#FFA500", AlertFields.Colour(s, regroup));  // the warning colour

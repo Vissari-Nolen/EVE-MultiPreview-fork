@@ -369,13 +369,15 @@ public class CustomAlertConsumersTests : IDisposable
         Assert.True(AlertFields.Badge(s, Type));
         Assert.Null(AlertFields.Lasts(s, Type));                             // as long as its severity lasts
         Assert.False(AlertFields.HasOwnColour(s, Type));
-        Assert.False(s.AlertSolidBorder.GetValueOrDefault(Type));           // blinks, unless its severity is info
+        Assert.False(s.AlertSolidBorder.GetValueOrDefault(Type));           // nothing stored for it
+        Assert.False(AlertFields.Steady(s, Type, "critical"));              // so it blinks, unless its severity is info
+        Assert.True(AlertFields.Steady(s, Type, "info"));
         Assert.Equal(0, AlertSoundFields.Wait(s, Type));
         Assert.Equal(10, LogMonitorService.CooldownFor(Type, "critical", null, new Dictionary<string, int> { ["attack"] = 3 }, 10));
 
         var thumbnails = File.ReadAllText(RepoPaths.File("Services", "ThumbnailManager.cs"));
         Assert.Contains("&& _settings.Settings.BadgeOnThumbnailAlertTypes.TryGetValue(alertType, out var perEvtBadge)", thumbnails);
-        Assert.Contains("|| s.AlertSolidBorder.GetValueOrDefault(info.EventType);", thumbnails);
+        Assert.Contains("bool paint = info.ShowFlash || SettingsUi.AlertFields.Steady(s, info.EventType, info.Severity);", thumbnails);
         Assert.Contains("int expirySec = s.AlertDurations.TryGetValue(info.EventType, out var dur) && dur >= 0", thumbnails);
         Assert.Contains("Views.AlertHub.EventDisplayName(info.EventType)", thumbnails);
         Assert.DoesNotContain("CustomAlert", thumbnails);

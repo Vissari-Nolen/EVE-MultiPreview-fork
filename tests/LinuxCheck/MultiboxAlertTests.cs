@@ -226,4 +226,44 @@ public sealed class MultiboxAlertTests
         s.AlertSolidBorder["attack"] = true;
         Assert.True(AlertFields.Steady(s, AlertEvents.Find("attack")));
     }
+
+    // ── The five new keys are saved with the settings file ──
+
+    [Fact]
+    public void NewKeys_AreSavedNextToStoppedShooting_AndReadBack()
+    {
+        var canonical = SettingsService.Canonical(new AppSettings());
+        int shooting = canonical.IndexOf("\"StoppedShootingSeconds\": 15,", StringComparison.Ordinal);
+        Assert.True(shooting > 0);
+        var order = new[] { "\"ShieldDamagePercent\": 30,", "\"ShieldDamageSeconds\": 10,", "\"ShieldHpPerCharacter\": \"\",",
+                            "\"DronesStoppedSeconds\": 10,", "\"ExtraDroneNames\": \"\"," };
+        int at = shooting;
+        foreach (var line in order)
+        {
+            int next = canonical.IndexOf(line, StringComparison.Ordinal);
+            Assert.True(next > at, line + " is saved, in order, after StoppedShootingSeconds");
+            at = next;
+        }
+
+        var dir = Path.Combine(Path.GetTempPath(), "evemp-multibox-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            var path = Path.Combine(dir, "settings.json");
+            var first = new SettingsService(path);
+            first.Load();
+            first.Settings.ShieldDamagePercent = 45;
+            first.Settings.ShieldDamageSeconds = 7;
+            first.Settings.ShieldHpPerCharacter = "Main=4500; Alt Two=12000";
+            first.Settings.DronesStoppedSeconds = 20;
+            first.Settings.ExtraDroneNames = "Custom Drone I";
+            first.Save();
+            var second = new SettingsService(path);
+            second.Load();
+            var r = second.Settings;
+            Assert.Equal((45, 7, "Main=4500; Alt Two=12000", 20, "Custom Drone I"),
+                (r.ShieldDamagePercent, r.ShieldDamageSeconds, r.ShieldHpPerCharacter, r.DronesStoppedSeconds, r.ExtraDroneNames));
+        }
+        finally { Directory.Delete(dir, recursive: true); }
+    }
 }

@@ -142,6 +142,11 @@ public class AhkConfigRoot
         s.DpsAlertSeconds = g.DpsAlertSeconds;
         s.RepsStoppedSeconds = g.RepsStoppedSeconds;
         s.StoppedShootingSeconds = g.StoppedShootingSeconds;
+        s.ShieldDamagePercent = g.ShieldDamagePercent;
+        s.ShieldDamageSeconds = g.ShieldDamageSeconds;
+        s.ShieldHpPerCharacter = g.ShieldHpPerCharacter ?? "";
+        s.DronesStoppedSeconds = g.DronesStoppedSeconds;
+        s.ExtraDroneNames = g.ExtraDroneNames ?? "";
         s.PushAlerts = g.PushAlerts != 0;
         s.PushAlertsFrom = g.PushAlertsFrom;
         s.PushMention = g.PushMention;
@@ -534,6 +539,11 @@ public class AhkConfigRoot
         g.DpsAlertSeconds = s.DpsAlertSeconds;
         g.RepsStoppedSeconds = s.RepsStoppedSeconds;
         g.StoppedShootingSeconds = s.StoppedShootingSeconds;
+        g.ShieldDamagePercent = s.ShieldDamagePercent;
+        g.ShieldDamageSeconds = s.ShieldDamageSeconds;
+        g.ShieldHpPerCharacter = s.ShieldHpPerCharacter;
+        g.DronesStoppedSeconds = s.DronesStoppedSeconds;
+        g.ExtraDroneNames = s.ExtraDroneNames;
         g.PushAlerts = s.PushAlerts ? 1 : 0;
         g.PushAlertsFrom = s.PushAlertsFrom;
         g.PushMention = s.PushMention;
@@ -1516,6 +1526,24 @@ public class AhkGlobalSettings
     // The Stopped shooting grace period in seconds: a file without it loads 15.
     [JsonPropertyName("StoppedShootingSeconds")]
     public int StoppedShootingSeconds { get; set; } = 15;
+
+    // "Heavy shield damage": the share of shield in percent and the window in seconds (a file without them loads 30 and
+    // 10), and each character's max shield HP as typed ("Name=HP; ..."), empty in a file without it.
+    [JsonPropertyName("ShieldDamagePercent")]
+    public int ShieldDamagePercent { get; set; } = 30;
+
+    [JsonPropertyName("ShieldDamageSeconds")]
+    public int ShieldDamageSeconds { get; set; } = 10;
+
+    [JsonPropertyName("ShieldHpPerCharacter")]
+    public string ShieldHpPerCharacter { get; set; } = "";
+
+    // "Drones stopped": the grace period in seconds (10 in a file without it) and extra drone names (empty).
+    [JsonPropertyName("DronesStoppedSeconds")]
+    public int DronesStoppedSeconds { get; set; } = 10;
+
+    [JsonPropertyName("ExtraDroneNames")]
+    public string ExtraDroneNames { get; set; } = "";
 
     // Alerts to a Discord webhook (IDEAS #2), new after 2.3.42: a file without them loads off, critical only, only
     // while away, no link. The link is kept DPAPI-encrypted for the Windows user (WebhookSecret), never in plain.

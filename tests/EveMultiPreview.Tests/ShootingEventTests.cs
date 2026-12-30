@@ -40,7 +40,9 @@ public class ShootingEventTests
         var app = SourceText.Code("App.xaml.cs");
         Assert.Contains("_shootingWatch.Shot(dmg.CharacterName, DateTime.UtcNow);", app);
         Assert.Contains("_logMonitor.OutgoingMiss += (charName) => _shootingWatch.Shot(charName, DateTime.UtcNow);", app);
-        Assert.Contains("_logMonitor.TravelStarted += (charName) => _shootingWatch.Disarm(charName);", app);
+        int travel = app.IndexOf("_logMonitor.TravelStarted += (charName) =>", StringComparison.Ordinal);   // shooting, drones and shield disarm on travel
+        Assert.True(travel > 0);
+        Assert.Contains("_shootingWatch.Disarm(charName);", app[travel..app.IndexOf("};", travel, StringComparison.Ordinal)]);
         Assert.Contains("_shootingWatch.Disarm(charName);", app);
 
         int timer = app.IndexOf("hotkeyToggleTimer.Tick += (_, _) =>", StringComparison.Ordinal);
@@ -62,7 +64,9 @@ public class ShootingEventTests
         var alerts = SourceText.Code("Linux", "Alerts.cs");
         Assert.Contains("_shootingWatch.Shot(d.CharacterName, DateTime.UtcNow);", alerts);
         Assert.Contains("_monitor.OutgoingMiss += character => _shootingWatch.Shot(character, DateTime.UtcNow);", alerts);
-        Assert.Contains("_monitor.TravelStarted += character => _shootingWatch.Disarm(character);", alerts);
+        int travel = alerts.IndexOf("_monitor.TravelStarted += character =>", StringComparison.Ordinal);   // shooting, drones and shield disarm on travel
+        Assert.True(travel > 0);
+        Assert.Contains("_shootingWatch.Disarm(character);", alerts[travel..alerts.IndexOf("};", travel, StringComparison.Ordinal)]);
         Assert.Contains("_shootingWatch.Disarm(character);", alerts);
 
         int look = alerts.IndexOf("public void LookDerived(", StringComparison.Ordinal);
